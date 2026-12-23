@@ -1,0 +1,42 @@
+query Clients {
+  customers {
+    identityRef username firstname lastname
+    bankAccounts { rib amount accountStatus }
+  }
+}
+
+query Comptes {
+  bankAccounts { rib amount createdAt customer { username } }
+}
+
+mutation NouveauClient {
+  createCustomer(dto: {identityRef:"C3", username:"salma", firstname:"Salma", lastname:"Amrani"}) {
+    message identityRef
+  }
+}
+
+mutation NouveauCompte {
+  addBankAccount(dto: {rib:"RIB3", customerIdentityRef:"C3", amount:0}) {
+    message rib amount customer { username }
+  }
+}
+
+mutation Virement {
+  addWirerTransfer(dto: {ribFrom:"RIB1", ribTo:"RIB2", amount:25.50, username:"amina"}) {
+    message
+    transactionFrom { amount transactionType bankAccount { rib amount } }
+    transactionTo { amount transactionType bankAccount { rib amount } }
+  }
+}
+
+query Historique {
+  getTransactions(rib:"RIB1", dateFrom:"2020-01-01", dateTo:"2099-12-31") {
+    createdAt transactionType amount user { username }
+  }
+}
+
+mutation SoldeInsuffisant {
+  addWirerTransfer(dto: {ribFrom:"RIB1", ribTo:"RIB2", amount:999999, username:"amina"}) {
+    message
+  }
+}

@@ -1,0 +1,7 @@
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/" xmlns:b="urn:bank">
+  <s:Body>
+    <b:getAccount>
+      <rib>RIB1</rib>
+    </b:getAccount>
+  </s:Body>
+</s:Envelope>

@@ -1,0 +1,30 @@
+﻿<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GraphiQL | Banque</title>
+  <link rel="stylesheet" href="/vendor/graphiql-3.8.3/graphiql.min.css">
+  <link rel="stylesheet" href="/vendor/plugin-explorer-3.2.5/style.css">
+  <style>body { margin: 0 } #graphiql { height: 100vh }</style>
+</head>
+<body>
+  <div id="graphiql">Chargement de GraphiQL…</div>
+  <script src="/vendor/react-18.3.1/react.production.min.js"></script>
+  <script src="/vendor/react-dom-18.3.1/react-dom.production.min.js"></script>
+  <script src="/vendor/graphiql-3.8.3/graphiql.min.js"></script>
+  <script src="/vendor/plugin-explorer-3.2.5/index.umd.js"></script>
+  <script>
+    const root = document.getElementById('graphiql');
+    try {
+      ReactDOM.createRoot(root).render(React.createElement(GraphiQL, {
+        fetcher: GraphiQL.createFetcher({ url: '/graphql' }),
+        plugins: [GraphiQLPluginExplorer.explorerPlugin()],
+        defaultQuery: 'query Comptes {\n  bankAccounts {\n    rib\n    amount\n    customer { username }\n  }\n}'
+      }));
+    } catch (error) {
+      root.textContent = 'Impossible de démarrer GraphiQL. ' + error.message;
+    }
+  </script>
+</body>
+</html>
