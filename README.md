@@ -36,7 +36,7 @@ Dans IntelliJ IDEA, ouvrir le fichier `pom.xml` comme projet Maven, lancer `gene
 
 H2 fonctionne en mémoire. À chaque démarrage, Amina (`C1`, `amina`) possède 1 000 MAD sur `RIB1` et Omar (`C2`, `omar`) possède 500 MAD sur `RIB2`. Les soldes initiaux ne créent aucun mouvement. Toute modification disparaît à l'arrêt.
 
-## GraphQL — Clients et virements
+## GraphQL : Clients et virements
 
 GraphiQL utilise les fichiers locaux de React 18.3.1, GraphiQL 3.8.3 et du plugin Explorer 3.2.5. Après une mise à jour, redémarrer le serveur puis recharger avec Ctrl+F5. La requête Comptes est proposée à la première ouverture. Utiliser Ctrl+Entrée pour exécuter la requête active.
 
@@ -50,7 +50,7 @@ Ouvrir [GraphiQL](http://127.0.0.1:8080/graphiql) et coller [les opérations](ex
 
 Le nom `addWirerTransfer` reprend celui du [schéma](src/main/resources/graphql/schema.graphqls) de l'exercice. Les calculs Java utilisent BigDecimal. Les montants acceptent deux décimales au maximum.
 
-## gRPC — Consultation et versements en flux
+## gRPC : Consultation et versements en flux
 
 Dans Postman, créer une requête gRPC vers `127.0.0.1:9090` sans TLS. Importer [bank.proto](src/main/proto/bank.proto) et sélectionner le service `bank.Banking`. Les montants gRPC sont en centimes.
 
@@ -63,7 +63,7 @@ Dans Postman, créer une requête gRPC vers `127.0.0.1:9090` sans TLS. Importer 
 
 Un lot accepte de 1 à 1 000 versements sur un même compte. Une erreur annule le lot entier. En mode bidirectionnel, chaque versement est validé indépendamment. Relancer History pour obtenir les cinq mouvements.
 
-## SOAP — Gestion des comptes avec JAX-WS
+## SOAP : Gestion des comptes avec JAX-WS
 
 Dans SoapUI, créer un projet SOAP et importer [le WSDL](http://127.0.0.1:8080/soap/bank?wsdl). Tester `listAccounts` puis `getAccount` avec [cet exemple XML](examples/getAccount.xml). Après le parcours précédent, le compte RIB1 affiche 977,80 MAD.
 
