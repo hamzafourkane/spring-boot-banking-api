@@ -24,8 +24,8 @@ Le modèle distingue les clients des agents. L’utilisateur `guichet` peut enre
 Avec Git et un JDK 17 ou 21, cloner le dépôt puis ouvrir le dossier du projet.
 
 ```shell
-git clone https://github.com/hamzafourkane/spring-boot-rest-graphql-grpc-soap.git
-cd spring-boot-rest-graphql-grpc-soap
+git clone https://github.com/hamzafourkane/spring-boot-banking-api.git
+cd spring-boot-banking-api
 ```
 
 Le wrapper Maven télécharge les dépendances au premier lancement. Sous Windows, exécuter les commandes suivantes dans PowerShell.
