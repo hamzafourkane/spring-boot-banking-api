@@ -1,4 +1,4 @@
-# Compte rendu • Services web avec Spring Boot (TP 2 à 5)
+# Compte rendu • Services web avec Spring Boot
 
 ## Objectif
 
@@ -13,12 +13,13 @@ flowchart TD
     A[GraphiQL] -->|HTTP JSON| B[BankGraphql]
     C[Client gRPC] -->|HTTP/2 Protobuf| D[BankGrpc]
     E[Client JAX-WS ou SoapUI] -->|HTTP XML| F[BankSoap]
-    B & D & F --> G[Bank]
+    J[Client REST] -->|HTTP JSON| K[Contrôleurs REST bancaires]
+    B & D & F & K --> G[Bank]
     G --> H[Spring Data JPA]
     H --> I[(H2)]
 ```
 
-Un client peut détenir plusieurs comptes. Chaque mouvement désigne un seul compte et un utilisateur. Dans ce modèle simplifié, les utilisateurs sont des clients. Le service associe chaque versement au titulaire et les deux écritures d'un virement au même auteur déclaré.
+Un client peut détenir plusieurs comptes. Chaque mouvement désigne un seul compte et un utilisateur. Un client hérite de la classe User. Un agent peut également effectuer une opération sans être client. Le service associe chaque versement au titulaire et les deux écritures d'un virement au même auteur déclaré.
 
 ## TP2 • Catalogue et relations entre ressources
 
@@ -30,7 +31,7 @@ Le [scénario HTTP](examples/catalogue.http) crée une catégorie et un article 
 
 ## TP3 • Débit et crédit atomiques
 
-Le schéma GraphQL expose cinq requêtes et trois mutations. La sélection des champs permet, par exemple, de demander uniquement le RIB et le solde de chaque compte d'un client. La mutation de virement renvoie les deux écritures correspondantes.
+Le schéma GraphQL expose cinq requêtes et cinq mutations. La sélection des champs permet, par exemple, de demander uniquement le RIB et le solde de chaque compte d'un client. La mutation de virement renvoie les deux écritures correspondantes.
 
 Pour vérifier l'atomicité, le test bloque RIB2 via SOAP puis tente de transférer 25,50 MAD depuis RIB1. Le service prépare le débit avant de détecter le blocage au crédit. L'exception annule la transaction JPA. Une fois RIB2 débloqué, le même virement réussit. La lecture gRPC trouve 974,50 MAD et l'historique final ne contient qu'un débit. Un second débit aurait laissé 949 MAD.
 
@@ -62,6 +63,20 @@ Apache CXF publie les opérations JAX-WS sous `/soap/bank`. Le WSDL décrit les 
 | Second versement en direct | 977,80 |
 
 Le test vérifie finalement 977,80 MAD en SOAP et en GraphQL. Les cinq écritures se répartissent entre un débit et quatre crédits. Les trois interfaces s'appuient sur les mêmes règles de validation et la même base.
+
+## Synthèse : quatre connecteurs bancaires
+
+Les contrôleurs REST bancaires appellent le service Bank, comme GraphQL, SOAP et gRPC. Les dépôts bancaires restent inaccessibles par Spring Data REST. La création et la modification des clients passent par la validation des champs, puis par les contrôles d’unicité. La suppression est refusée pour les clients titulaires d’un compte ou auteurs de mouvements.
+
+Le test ConnectorTest ouvre deux comptes distincts. Sur un solde de 100 MAD, une demande de virement de 100 MAD est refusée et ne produit aucune écriture. Les trois virements suivants sont acceptés.
+
+| Connecteur | Montant transféré | Solde de l’émetteur | Solde du bénéficiaire |
+|---|---:|---:|---:|
+| REST | 20,00 | 80,00 | 20,00 |
+| SOAP | 10,50 | 69,50 | 30,50 |
+| gRPC | 4,50 | 65,00 | 35,00 |
+
+Une lecture GraphQL contrôle le solde de 65 MAD. Les historiques SOAP et REST contiennent trois mouvements sur le compte débité. La première écriture de crédit consultée en gRPC identifie l’agent `guichet`.
 
 ## Limites
 

@@ -5,7 +5,10 @@ type Query {
   bankAccountByRib(rib: String!): BankAccountDto
   getTransactions(rib: String!, dateFrom: String, dateTo: String): [TransactionDto!]
 }
+input UpdateCustomerRequest { username: String!, firstname: String!, lastname: String! }
 type Mutation {
+  updateCustomer(identityRef: String!, dto: UpdateCustomerRequest!): CustomerDto
+  deleteCustomer(identityRef: String!): String
   createCustomer(dto: AddCustomerRequest!): AddCustomerResponse
   addBankAccount(dto: AddBankAccountRequest!): AddBankAccountResponse
   addWirerTransfer(dto: AddWirerTransferRequest!): AddWiredTransferResponse

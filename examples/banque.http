@@ -1,0 +1,43 @@
+@base = http://127.0.0.1:8080/api/rest
+
+### Clients
+GET {{base}}/customer/all
+
+### Recherche par identité
+GET {{base}}/customer?identity=C1
+
+### Création
+POST {{base}}/customer/create
+Content-Type: application/json
+
+{"identityRef":"C10","username":"lina","firstname":"Lina","lastname":"Ali"}
+
+### Mise à jour
+PUT {{base}}/customer/update/C10
+Content-Type: application/json
+
+{"username":"lina","firstname":"Lina","lastname":"Alaoui"}
+
+### Tous les comptes
+GET {{base}}/bank/all
+
+### Ouverture
+POST {{base}}/bank/create
+Content-Type: application/json
+
+{"rib":"RIB10","customerIdentityRef":"C10","amount":100}
+
+### Virement effectué par un agent
+POST {{base}}/transaction/create
+Content-Type: application/json
+
+{"ribFrom":"RIB10","ribTo":"RIB2","amount":20,"username":"guichet"}
+
+### Solde attendu de 80 MAD
+GET {{base}}/bank?rib=RIB10
+
+### Historique
+GET {{base}}/transaction?rib=RIB10&dateFrom=2000-01-01&dateTo=2099-12-31
+
+### Refus attendu car le client détient un compte
+DELETE {{base}}/customer/delete/C10

@@ -12,7 +12,8 @@ import org.springframework.data.jpa.repository.JpaRepository;
 public class Account {
     public enum Status { OPENED, BLOCKED, CLOSED }
 
-    @Id String rib;
+    @Id @GeneratedValue Long id;
+    @Column(unique = true, nullable = false) String rib;
     @Version Long version;
     @ManyToOne(optional = false) Customer customer;
     @Column(precision = 18, scale = 2) BigDecimal amount;
@@ -28,6 +29,7 @@ public class Account {
     public String getMessage() { return "Compte créé"; }
 }
 
-interface Accounts extends JpaRepository<Account, String> {
+interface Accounts extends JpaRepository<Account, Long> {
+    java.util.Optional<Account> findByRib(String rib);
     List<Account> findByCustomer(Customer customer);
 }

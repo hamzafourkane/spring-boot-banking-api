@@ -16,11 +16,11 @@ public class Entry {
     @Id @GeneratedValue Long id;
     LocalDateTime createdAt = LocalDateTime.now();
     @ManyToOne(optional = false) Account bankAccount;
-    @ManyToOne(optional = false) Customer user;
+    @ManyToOne(optional = false) User user;
     @Enumerated(EnumType.STRING) Kind transactionType;
     @Column(precision = 18, scale = 2) BigDecimal amount;
 
-    Entry(Account account, Customer actor, Kind kind, BigDecimal amount) {
+    Entry(Account account, User actor, Kind kind, BigDecimal amount) {
         this.bankAccount = account;
         this.user = actor;
         this.transactionType = kind;
@@ -30,5 +30,6 @@ public class Entry {
 
 interface Entries extends JpaRepository<Entry, Long> {
     List<Entry> findByBankAccountOrderById(Account account);
+    boolean existsByUser(User user);
     boolean existsByBankAccount(Account account);
 }

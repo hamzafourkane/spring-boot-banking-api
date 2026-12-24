@@ -1,0 +1,10 @@
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/" xmlns:b="urn:bank">
+  <s:Body>
+    <b:createWirerTransfer>
+      <ribFrom>RIB10</ribFrom>
+      <ribTo>RIB2</ribTo>
+      <amount>10.50</amount>
+      <username>lina</username>
+    </b:createWirerTransfer>
+  </s:Body>
+</s:Envelope>

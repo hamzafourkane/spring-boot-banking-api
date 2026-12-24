@@ -6,16 +6,18 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.*;
 
 @Entity
-@Getter @NoArgsConstructor @AllArgsConstructor
-public class Customer {
-    @Id String identityRef;
-    @Column(unique = true) String username;
-    String firstname;
-    String lastname;
+@Getter @NoArgsConstructor
+public class Customer extends User {
+    @Column(unique = true, nullable = false) String identityRef;
+
+    Customer(String identityRef, String username, String firstname, String lastname) {
+        super(username, firstname, lastname);
+        this.identityRef = identityRef;
+    }
 
     public String getMessage() { return "Client créé"; }
 }
 
-interface Customers extends JpaRepository<Customer, String> {
-    Optional<Customer> findByUsername(String username);
+interface Customers extends JpaRepository<Customer, Long> {
+    Optional<Customer> findByIdentityRef(String identityRef);
 }

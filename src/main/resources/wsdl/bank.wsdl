@@ -2,25 +2,143 @@
   <wsdl:types>
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="urn:bank" elementFormDefault="unqualified" targetNamespace="urn:bank" version="1.0">
 
+  <xs:element name="bankAccountByRib" type="tns:bankAccountByRib"/>
+
+  <xs:element name="bankAccountByRibResponse" type="tns:bankAccountByRibResponse"/>
+
+  <xs:element name="bankAccounts" type="tns:bankAccounts"/>
+
+  <xs:element name="bankAccountsResponse" type="tns:bankAccountsResponse"/>
+
   <xs:element name="createAccount" type="tns:createAccount"/>
 
   <xs:element name="createAccountResponse" type="tns:createAccountResponse"/>
+
+  <xs:element name="createBankAccount" type="tns:createBankAccount"/>
+
+  <xs:element name="createBankAccountResponse" type="tns:createBankAccountResponse"/>
+
+  <xs:element name="createCustomer" type="tns:createCustomer"/>
+
+  <xs:element name="createCustomerResponse" type="tns:createCustomerResponse"/>
+
+  <xs:element name="createWirerTransfer" type="tns:createWirerTransfer"/>
+
+  <xs:element name="createWirerTransferResponse" type="tns:createWirerTransferResponse"/>
+
+  <xs:element name="customerByIdentity" type="tns:customerByIdentity"/>
+
+  <xs:element name="customerByIdentityResponse" type="tns:customerByIdentityResponse"/>
+
+  <xs:element name="customers" type="tns:customers"/>
+
+  <xs:element name="customersResponse" type="tns:customersResponse"/>
 
   <xs:element name="deleteAccount" type="tns:deleteAccount"/>
 
   <xs:element name="deleteAccountResponse" type="tns:deleteAccountResponse"/>
 
+  <xs:element name="deleteCustomer" type="tns:deleteCustomer"/>
+
+  <xs:element name="deleteCustomerResponse" type="tns:deleteCustomerResponse"/>
+
   <xs:element name="getAccount" type="tns:getAccount"/>
 
   <xs:element name="getAccountResponse" type="tns:getAccountResponse"/>
+
+  <xs:element name="getTransactions" type="tns:getTransactions"/>
+
+  <xs:element name="getTransactionsResponse" type="tns:getTransactionsResponse"/>
 
   <xs:element name="listAccounts" type="tns:listAccounts"/>
 
   <xs:element name="listAccountsResponse" type="tns:listAccountsResponse"/>
 
+  <xs:element name="updateCustomer" type="tns:updateCustomer"/>
+
+  <xs:element name="updateCustomerResponse" type="tns:updateCustomerResponse"/>
+
   <xs:element name="updateStatus" type="tns:updateStatus"/>
 
   <xs:element name="updateStatusResponse" type="tns:updateStatusResponse"/>
+
+  <xs:complexType name="createBankAccount">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="rib" type="xs:string"/>
+      <xs:element minOccurs="0" name="customerIdentityRef" type="xs:string"/>
+      <xs:element minOccurs="0" name="amount" type="xs:decimal"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="createBankAccountResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="tns:accountView"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="accountView">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="rib" type="xs:string"/>
+      <xs:element minOccurs="0" name="identity" type="xs:string"/>
+      <xs:element minOccurs="0" name="amount" type="xs:decimal"/>
+      <xs:element minOccurs="0" name="status" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="createCustomer">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="customer" type="tns:customerView"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="customerView">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="identityRef" type="xs:string"/>
+      <xs:element minOccurs="0" name="username" type="xs:string"/>
+      <xs:element minOccurs="0" name="firstname" type="xs:string"/>
+      <xs:element minOccurs="0" name="lastname" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="createCustomerResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="tns:customerView"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="getTransactions">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="rib" type="xs:string"/>
+      <xs:element minOccurs="0" name="dateFrom" type="xs:string"/>
+      <xs:element minOccurs="0" name="dateTo" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="getTransactionsResponse">
+    <xs:sequence>
+      <xs:element maxOccurs="unbounded" minOccurs="0" name="return" type="tns:transactionView"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="transactionView">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="rib" type="xs:string"/>
+      <xs:element minOccurs="0" name="username" type="xs:string"/>
+      <xs:element minOccurs="0" name="createdAt" type="xs:string"/>
+      <xs:element minOccurs="0" name="transactionType" type="xs:string"/>
+      <xs:element minOccurs="0" name="amount" type="xs:decimal"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="bankAccounts">
+    <xs:sequence/>
+  </xs:complexType>
+
+  <xs:complexType name="bankAccountsResponse">
+    <xs:sequence>
+      <xs:element maxOccurs="unbounded" minOccurs="0" name="return" type="tns:accountView"/>
+    </xs:sequence>
+  </xs:complexType>
 
   <xs:complexType name="createAccount">
     <xs:sequence>
@@ -36,12 +154,50 @@
     </xs:sequence>
   </xs:complexType>
 
-  <xs:complexType name="accountView">
+  <xs:complexType name="deleteCustomer">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="identityRef" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="deleteCustomerResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="bankAccountByRib">
     <xs:sequence>
       <xs:element minOccurs="0" name="rib" type="xs:string"/>
-      <xs:element minOccurs="0" name="identity" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="bankAccountByRibResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="tns:accountView"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="createWirerTransfer">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ribFrom" type="xs:string"/>
+      <xs:element minOccurs="0" name="ribTo" type="xs:string"/>
       <xs:element minOccurs="0" name="amount" type="xs:decimal"/>
-      <xs:element minOccurs="0" name="status" type="xs:string"/>
+      <xs:element minOccurs="0" name="username" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="createWirerTransferResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="tns:transferView"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="transferView">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="message" type="xs:string"/>
+      <xs:element minOccurs="0" name="transactionFrom" type="tns:transactionView"/>
+      <xs:element minOccurs="0" name="transactionTo" type="tns:transactionView"/>
     </xs:sequence>
   </xs:complexType>
 
@@ -53,16 +209,6 @@
     <xs:sequence>
       <xs:element maxOccurs="unbounded" minOccurs="0" name="return" type="tns:accountView"/>
     </xs:sequence>
-  </xs:complexType>
-
-  <xs:complexType name="deleteAccount">
-    <xs:sequence>
-      <xs:element minOccurs="0" name="rib" type="xs:string"/>
-    </xs:sequence>
-  </xs:complexType>
-
-  <xs:complexType name="deleteAccountResponse">
-    <xs:sequence/>
   </xs:complexType>
 
   <xs:complexType name="getAccount">
@@ -90,30 +236,75 @@
     </xs:sequence>
   </xs:complexType>
 
+  <xs:complexType name="updateCustomer">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="identityRef" type="xs:string"/>
+      <xs:element minOccurs="0" name="customer" type="tns:customerView"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="updateCustomerResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="tns:customerView"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="customers">
+    <xs:sequence/>
+  </xs:complexType>
+
+  <xs:complexType name="customersResponse">
+    <xs:sequence>
+      <xs:element maxOccurs="unbounded" minOccurs="0" name="return" type="tns:customerView"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="deleteAccount">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="rib" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="deleteAccountResponse">
+    <xs:sequence/>
+  </xs:complexType>
+
+  <xs:complexType name="customerByIdentity">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="identity" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="customerByIdentityResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="tns:customerView"/>
+    </xs:sequence>
+  </xs:complexType>
+
 </xs:schema>
   </wsdl:types>
   <wsdl:message name="createAccountResponse">
     <wsdl:part element="tns:createAccountResponse" name="parameters">
     </wsdl:part>
   </wsdl:message>
-  <wsdl:message name="deleteAccountResponse">
-    <wsdl:part element="tns:deleteAccountResponse" name="parameters">
-    </wsdl:part>
-  </wsdl:message>
   <wsdl:message name="updateStatusResponse">
     <wsdl:part element="tns:updateStatusResponse" name="parameters">
     </wsdl:part>
   </wsdl:message>
-  <wsdl:message name="listAccounts">
-    <wsdl:part element="tns:listAccounts" name="parameters">
+  <wsdl:message name="createBankAccount">
+    <wsdl:part element="tns:createBankAccount" name="parameters">
     </wsdl:part>
   </wsdl:message>
-  <wsdl:message name="getAccount">
-    <wsdl:part element="tns:getAccount" name="parameters">
+  <wsdl:message name="createCustomer">
+    <wsdl:part element="tns:createCustomer" name="parameters">
     </wsdl:part>
   </wsdl:message>
-  <wsdl:message name="updateStatus">
-    <wsdl:part element="tns:updateStatus" name="parameters">
+  <wsdl:message name="createCustomerResponse">
+    <wsdl:part element="tns:createCustomerResponse" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getTransactions">
+    <wsdl:part element="tns:getTransactions" name="parameters">
     </wsdl:part>
   </wsdl:message>
   <wsdl:message name="listAccountsResponse">
@@ -124,31 +315,147 @@
     <wsdl:part element="tns:createAccount" name="parameters">
     </wsdl:part>
   </wsdl:message>
-  <wsdl:message name="deleteAccount">
-    <wsdl:part element="tns:deleteAccount" name="parameters">
+  <wsdl:message name="deleteCustomer">
+    <wsdl:part element="tns:deleteCustomer" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="customersResponse">
+    <wsdl:part element="tns:customersResponse" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="bankAccountByRib">
+    <wsdl:part element="tns:bankAccountByRib" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="bankAccountByRibResponse">
+    <wsdl:part element="tns:bankAccountByRibResponse" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="updateStatus">
+    <wsdl:part element="tns:updateStatus" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="updateCustomer">
+    <wsdl:part element="tns:updateCustomer" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="updateCustomerResponse">
+    <wsdl:part element="tns:updateCustomerResponse" name="parameters">
     </wsdl:part>
   </wsdl:message>
   <wsdl:message name="getAccountResponse">
     <wsdl:part element="tns:getAccountResponse" name="parameters">
     </wsdl:part>
   </wsdl:message>
+  <wsdl:message name="deleteAccountResponse">
+    <wsdl:part element="tns:deleteAccountResponse" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="bankAccounts">
+    <wsdl:part element="tns:bankAccounts" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="customerByIdentityResponse">
+    <wsdl:part element="tns:customerByIdentityResponse" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="createWirerTransfer">
+    <wsdl:part element="tns:createWirerTransfer" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="listAccounts">
+    <wsdl:part element="tns:listAccounts" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="createBankAccountResponse">
+    <wsdl:part element="tns:createBankAccountResponse" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="bankAccountsResponse">
+    <wsdl:part element="tns:bankAccountsResponse" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="createWirerTransferResponse">
+    <wsdl:part element="tns:createWirerTransferResponse" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getAccount">
+    <wsdl:part element="tns:getAccount" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="customers">
+    <wsdl:part element="tns:customers" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getTransactionsResponse">
+    <wsdl:part element="tns:getTransactionsResponse" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="deleteAccount">
+    <wsdl:part element="tns:deleteAccount" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="customerByIdentity">
+    <wsdl:part element="tns:customerByIdentity" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="deleteCustomerResponse">
+    <wsdl:part element="tns:deleteCustomerResponse" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
   <wsdl:portType name="BankSoap">
+    <wsdl:operation name="createBankAccount">
+      <wsdl:input message="tns:createBankAccount" name="createBankAccount">
+    </wsdl:input>
+      <wsdl:output message="tns:createBankAccountResponse" name="createBankAccountResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="createCustomer">
+      <wsdl:input message="tns:createCustomer" name="createCustomer">
+    </wsdl:input>
+      <wsdl:output message="tns:createCustomerResponse" name="createCustomerResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getTransactions">
+      <wsdl:input message="tns:getTransactions" name="getTransactions">
+    </wsdl:input>
+      <wsdl:output message="tns:getTransactionsResponse" name="getTransactionsResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="bankAccounts">
+      <wsdl:input message="tns:bankAccounts" name="bankAccounts">
+    </wsdl:input>
+      <wsdl:output message="tns:bankAccountsResponse" name="bankAccountsResponse">
+    </wsdl:output>
+    </wsdl:operation>
     <wsdl:operation name="createAccount">
       <wsdl:input message="tns:createAccount" name="createAccount">
     </wsdl:input>
       <wsdl:output message="tns:createAccountResponse" name="createAccountResponse">
     </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="deleteCustomer">
+      <wsdl:input message="tns:deleteCustomer" name="deleteCustomer">
+    </wsdl:input>
+      <wsdl:output message="tns:deleteCustomerResponse" name="deleteCustomerResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="bankAccountByRib">
+      <wsdl:input message="tns:bankAccountByRib" name="bankAccountByRib">
+    </wsdl:input>
+      <wsdl:output message="tns:bankAccountByRibResponse" name="bankAccountByRibResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="createWirerTransfer">
+      <wsdl:input message="tns:createWirerTransfer" name="createWirerTransfer">
+    </wsdl:input>
+      <wsdl:output message="tns:createWirerTransferResponse" name="createWirerTransferResponse">
+    </wsdl:output>
+    </wsdl:operation>
     <wsdl:operation name="listAccounts">
       <wsdl:input message="tns:listAccounts" name="listAccounts">
     </wsdl:input>
       <wsdl:output message="tns:listAccountsResponse" name="listAccountsResponse">
-    </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="deleteAccount">
-      <wsdl:input message="tns:deleteAccount" name="deleteAccount">
-    </wsdl:input>
-      <wsdl:output message="tns:deleteAccountResponse" name="deleteAccountResponse">
     </wsdl:output>
     </wsdl:operation>
     <wsdl:operation name="getAccount">
@@ -163,9 +470,69 @@
       <wsdl:output message="tns:updateStatusResponse" name="updateStatusResponse">
     </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="updateCustomer">
+      <wsdl:input message="tns:updateCustomer" name="updateCustomer">
+    </wsdl:input>
+      <wsdl:output message="tns:updateCustomerResponse" name="updateCustomerResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="customers">
+      <wsdl:input message="tns:customers" name="customers">
+    </wsdl:input>
+      <wsdl:output message="tns:customersResponse" name="customersResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="deleteAccount">
+      <wsdl:input message="tns:deleteAccount" name="deleteAccount">
+    </wsdl:input>
+      <wsdl:output message="tns:deleteAccountResponse" name="deleteAccountResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="customerByIdentity">
+      <wsdl:input message="tns:customerByIdentity" name="customerByIdentity">
+    </wsdl:input>
+      <wsdl:output message="tns:customerByIdentityResponse" name="customerByIdentityResponse">
+    </wsdl:output>
+    </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="BankServiceSoapBinding" type="tns:BankSoap">
     <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="createBankAccount">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="createBankAccount">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="createBankAccountResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="createCustomer">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="createCustomer">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="createCustomerResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getTransactions">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="getTransactions">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="getTransactionsResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="bankAccounts">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="bankAccounts">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="bankAccountsResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
     <wsdl:operation name="createAccount">
       <soap:operation soapAction="" style="document"/>
       <wsdl:input name="createAccount">
@@ -175,21 +542,39 @@
         <soap:body use="literal"/>
       </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="deleteCustomer">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="deleteCustomer">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="deleteCustomerResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="bankAccountByRib">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="bankAccountByRib">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="bankAccountByRibResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="createWirerTransfer">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="createWirerTransfer">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="createWirerTransferResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
     <wsdl:operation name="listAccounts">
       <soap:operation soapAction="" style="document"/>
       <wsdl:input name="listAccounts">
         <soap:body use="literal"/>
       </wsdl:input>
       <wsdl:output name="listAccountsResponse">
-        <soap:body use="literal"/>
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="deleteAccount">
-      <soap:operation soapAction="" style="document"/>
-      <wsdl:input name="deleteAccount">
-        <soap:body use="literal"/>
-      </wsdl:input>
-      <wsdl:output name="deleteAccountResponse">
         <soap:body use="literal"/>
       </wsdl:output>
     </wsdl:operation>
@@ -208,6 +593,42 @@
         <soap:body use="literal"/>
       </wsdl:input>
       <wsdl:output name="updateStatusResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="updateCustomer">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="updateCustomer">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="updateCustomerResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="customers">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="customers">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="customersResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="deleteAccount">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="deleteAccount">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="deleteAccountResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="customerByIdentity">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="customerByIdentity">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="customerByIdentityResponse">
         <soap:body use="literal"/>
       </wsdl:output>
     </wsdl:operation>

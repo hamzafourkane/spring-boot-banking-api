@@ -5,8 +5,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.graphql.data.method.annotation.*;
 import org.springframework.graphql.execution.ErrorType;
 import org.springframework.stereotype.Controller;
-import java.time.LocalDate;
-import java.time.format.DateTimeParseException;
 import java.util.List;
 
 @Controller
@@ -31,17 +29,16 @@ public class BankGraphql {
 
     @QueryMapping
     List<Entry> getTransactions(@Argument String rib, @Argument String dateFrom, @Argument String dateTo) {
-        return bank.history(rib, date(dateFrom), date(dateTo));
+        return bank.history(rib, dateFrom, dateTo);
     }
 
-    private LocalDate date(String value) {
-        if (value == null) return null;
-        try {
-            return LocalDate.parse(value);
-        } catch (DateTimeParseException ex) {
-            throw new IllegalArgumentException("Date attendue au format AAAA-MM-JJ");
-        }
+    @MutationMapping
+    Customer updateCustomer(@Argument String identityRef, @Argument Bank.Update dto) {
+        return bank.update(identityRef, dto);
     }
+
+    @MutationMapping
+    String deleteCustomer(@Argument String identityRef) { return bank.deleteCustomer(identityRef); }
 
     @MutationMapping
     Customer createCustomer(@Argument Bank.NewCustomer dto) { return bank.create(dto); }

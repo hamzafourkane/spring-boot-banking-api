@@ -9,7 +9,7 @@ import java.math.BigDecimal;
 import java.util.List;
 
 @Configuration
-@OpenAPIDefinition(info = @Info(title = "Catalogue des articles et catégories", version = "1.0"))
+@OpenAPIDefinition(info = @Info(title = "Services bancaires et catalogue", version = "1.0"))
 class CatalogConfiguration {
     @Bean
     CommandLineRunner catalogDemo(CategorieRepository categories, ArticleRepository articles) {

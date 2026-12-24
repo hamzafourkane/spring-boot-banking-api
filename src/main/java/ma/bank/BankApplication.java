@@ -29,12 +29,14 @@ public class BankApplication {
     @Bean(initMethod = "start", destroyMethod = "shutdownNow")
     Server grpc(Bank bank, @Value("${grpc.port}") int port) throws IOException {
         return NettyServerBuilder.forAddress(new InetSocketAddress("127.0.0.1", port))
-                .addService(new BankGrpc(bank)).build();
+                .addService(new BankGrpc(bank))
+                .addService(new BankServiceConnector(bank)).build();
     }
 
     @Bean
-    CommandLineRunner demo(Bank bank) {
+    CommandLineRunner demo(Bank bank, Users users) {
         return args -> {
+            users.save(new User("guichet", "Agent", "Banque"));
             bank.create(new Bank.NewCustomer("C1", "amina", "Amina", "Alaoui"));
             bank.create(new Bank.NewCustomer("C2", "omar", "Omar", "Idrissi"));
             bank.open(new Bank.Opening("RIB1", "C1", new BigDecimal("1000")));
