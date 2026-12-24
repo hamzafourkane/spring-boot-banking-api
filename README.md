@@ -1,18 +1,19 @@
-# Gestion bancaire avec Spring Boot, GraphQL, gRPC et SOAP
+# Services web avec Spring Boot — REST, GraphQL, gRPC et SOAP
 
-Cette application expose les mêmes comptes bancaires à travers trois interfaces. Un virement effectué avec GraphQL apparaît dans l’historique gRPC et son effet sur le solde est immédiatement visible via SOAP.
+Ce projet réunit les TP 2 à 5 dans une seule application Spring Boot. Le TP2 expose un catalogue d'articles avec Spring Data REST. Les TP3 à 5 partagent un service bancaire. Un virement effectué avec GraphQL apparaît dans l'historique gRPC et son effet sur le solde est visible via SOAP.
 
-Le projet réunit trois travaux pratiques sur les services web. Le [compte rendu](RAPPORT.md) détaille l’architecture et suit un compte depuis le premier virement jusqu’à la vérification du solde final.
+Le [compte rendu](RAPPORT.md) détaille les deux modèles et les scénarios de vérification.
 
 ## Architecture
 
 | Interface | Usage | Contrat |
 |---|---|---|
+| REST | Gérer les articles et les catégories | [Swagger UI](http://127.0.0.1:8080/docs-ui) |
 | GraphQL | Consulter les clients et leurs comptes, effectuer des virements | [Schéma GraphQL](src/main/resources/graphql/schema.graphqls) |
 | gRPC | Consulter un solde, parcourir un historique et traiter des versements en flux | [Définition Protobuf](src/main/proto/bank.proto) |
 | SOAP | Créer, consulter, modifier et supprimer des comptes | [Contrat WSDL](src/main/resources/wsdl/bank.wsdl) |
 
-Les trois interfaces délèguent les opérations au [service métier Bank](src/main/java/ma/bank/Bank.java). Spring Data JPA assure la persistance dans H2. Le débit et le crédit d’un virement partagent une transaction. Si le compte destinataire est bloqué, le débit est annulé.
+Seuls les dépôts du catalogue sont exposés par Spring Data REST. Les trois interfaces bancaires délèguent les opérations au [service métier Bank](src/main/java/ma/bank/Bank.java). Spring Data JPA assure la persistance dans H2. Le débit et le crédit d’un virement partagent une transaction. Si le compte destinataire est bloqué, le débit est annulé.
 
 ## Installation
 
@@ -35,6 +36,18 @@ Sous Linux ou macOS, utiliser `./mvnw clean package` puis `java -jar target/bank
 Dans IntelliJ IDEA, ouvrir le fichier `pom.xml` comme projet Maven, lancer `generate-sources` puis exécuter `BankApplication`. Choisir une seule méthode de démarrage. Arrêter le serveur avec Ctrl+C.
 
 H2 fonctionne en mémoire. À chaque démarrage, Amina (`C1`, `amina`) possède 1 000 MAD sur `RIB1` et Omar (`C2`, `omar`) possède 500 MAD sur `RIB2`. Les soldes initiaux ne créent aucun mouvement. Toute modification disparaît à l'arrêt.
+
+## TP2 — Catalogue avec Spring Data REST
+
+Après le démarrage, ouvrir [Swagger UI](http://127.0.0.1:8080/docs-ui) ou utiliser les [requêtes HTTP](examples/catalogue.http) dans un client compatible. Le contrat OpenAPI est disponible en [JSON](http://127.0.0.1:8080/api-docs) et en [YAML](http://127.0.0.1:8080/api-docs.yaml).
+
+1. Consulter les [cinq articles](http://127.0.0.1:8080/ecommerce) et les [trois catégories](http://127.0.0.1:8080/categories). Comparer [l'article complet](http://127.0.0.1:8080/ecommerce/1) avec [sa projection](http://127.0.0.1:8080/ecommerce/1?projection=articleDTO).
+2. Rechercher les [articles de CATEGORIE_1](http://127.0.0.1:8080/ecommerce/search/byCategorie?categorie=CATEGORIE_1). Les articles 1 et 2 sont attendus.
+3. Envoyer un POST sur `/categories` avec `{"categorie":"ACCESSOIRES"}`, puis un POST sur `/ecommerce` avec `{"description":"Clavier","price":150,"quantity":4}`. Relever les deux URL dans les en-têtes `Location`.
+4. Envoyer un PUT sur l'URL de l'article suivie de `/categorie`. Choisir le type `text/uri-list` et saisir l'URL de la catégorie dans le corps, sans guillemets. Sur une base neuve, la cible est `/ecommerce/6/categorie` et le corps est `http://127.0.0.1:8080/categories/4`.
+5. Vérifier que `GET /ecommerce/6?projection=articleDTO` renvoie `"cat": "ACCESSOIRES"`. Pour nettoyer les données, supprimer l'article avant sa catégorie.
+
+La console H2 est facultative. Pour l'activer localement, ajouter `--spring.profiles.active=console` à la commande de lancement du JAR. Ouvrir [la console](http://127.0.0.1:8080/h2) avec l'URL JDBC `jdbc:h2:mem:bank`, l'utilisateur `sa` et un mot de passe vide.
 
 ## GraphQL : Clients et virements
 
@@ -70,6 +83,8 @@ Dans SoapUI, créer un projet SOAP et importer [le WSDL](http://127.0.0.1:8080/s
 Pour tester les autres opérations, appeler `createAccount` avec RIB4, C1 et 0, puis `updateStatus` avec RIB4 et BLOCKED. Vérifier le changement dans GraphiQL, puis appeler `deleteAccount` pour RIB4. Un compte avec un solde non nul ou un historique ne peut pas être supprimé. Les statuts sont OPENED, BLOCKED et CLOSED. La fermeture est définitive et exige un solde nul.
 
 ## Tests d’intégration
+
+[CatalogTest](src/test/java/ma/bank/CatalogTest.java) couvre les projections, la recherche, les associations, la suppression et la documentation du catalogue.
 
 ` .\mvnw.cmd test ` démarre le serveur sur des ports temporaires. [BankTest](src/test/java/ma/bank/BankTest.java) sert aussi d'exemple de client Java pour les quatre modes gRPC. Le test de virement bloque d'abord le destinataire et vérifie que la tentative refusée ne laisse aucun débit.
 

@@ -1,0 +1,49 @@
+@base = http://127.0.0.1:8080
+
+### Liste paginée
+GET {{base}}/ecommerce?size=2&sort=id,asc
+
+### Article complet
+GET {{base}}/ecommerce/1
+
+### Projection
+GET {{base}}/ecommerce/1?projection=articleDTO
+
+### Catégories
+GET {{base}}/categories
+
+### Recherche par catégorie
+GET {{base}}/ecommerce/search/byCategorie?categorie=CATEGORIE_1
+
+### Créer une catégorie
+POST {{base}}/categories
+Content-Type: application/json
+
+{"categorie":"ACCESSOIRES"}
+
+### Créer un article
+POST {{base}}/ecommerce
+Content-Type: application/json
+
+{"description":"Clavier","price":150,"quantity":4}
+
+### Sur une base neuve les identifiants sont 6 et 4. Sinon reprendre les URL des en-têtes Location.
+PUT {{base}}/ecommerce/6/categorie
+Content-Type: text/uri-list
+
+{{base}}/categories/4
+
+### Vérifier la catégorie
+GET {{base}}/ecommerce/6?projection=articleDTO
+
+### Modifier le prix
+PATCH {{base}}/ecommerce/6
+Content-Type: application/merge-patch+json
+
+{"price":175}
+
+### Supprimer l’article de démonstration
+DELETE {{base}}/ecommerce/6
+
+### Supprimer sa catégorie
+DELETE {{base}}/categories/4

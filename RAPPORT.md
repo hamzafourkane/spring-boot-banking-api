@@ -1,13 +1,15 @@
-# Compte rendu • Une banque accessible par trois interfaces
+# Compte rendu • Services web avec Spring Boot (TP 2 à 5)
 
 ## Objectif
 
-Le scénario suit un même compte à travers trois interfaces. Un virement est saisi avec GraphQL, le client gRPC consulte le débit puis enregistre des versements et le client SOAP contrôle le solde final.
+Le TP2 expose un catalogue avec Spring Data REST. Le scénario des TP3 à 5 suit un même compte à travers trois interfaces. Un virement est saisi avec GraphQL, le client gRPC consulte le débit puis enregistre des versements et le client SOAP contrôle le solde final.
 
 ## Architecture
 
 ```mermaid
 flowchart TD
+    R[Swagger UI ou Postman] -->|HTTP HAL| S[Spring Data REST]
+    S --> H
     A[GraphiQL] -->|HTTP JSON| B[BankGraphql]
     C[Client gRPC] -->|HTTP/2 Protobuf| D[BankGrpc]
     E[Client JAX-WS ou SoapUI] -->|HTTP XML| F[BankSoap]
@@ -17,6 +19,14 @@ flowchart TD
 ```
 
 Un client peut détenir plusieurs comptes. Chaque mouvement désigne un seul compte et un utilisateur. Dans ce modèle simplifié, les utilisateurs sont des clients. Le service associe chaque versement au titulaire et les deux écritures d'un virement au même auteur déclaré.
+
+## TP2 • Catalogue et relations entre ressources
+
+Spring Data REST publie deux dépôts JPA annotés. Les articles et les catégories utilisent leurs propres tables dans la même base H2 que les comptes. Le client suit les liens HAL de chaque ressource pour retrouver ses associations.
+
+La liste paginée utilise la projection `articleDTO`. Les champs `desc`, `quant` et `cat` correspondent à la description, à la quantité et au nom de la catégorie. Pour un article sans catégorie, `cat` vaut `null`. La consultation individuelle renvoie les propriétés complètes sauf si le client demande explicitement la projection.
+
+Le [scénario HTTP](examples/catalogue.http) crée une catégorie et un article séparément. Un PUT de type `text/uri-list` associe les deux ressources. Une nouvelle lecture de la projection permet de vérifier la relation. Le test automatisé renomme ensuite la catégorie et vérifie que le lien de l'article reflète ce changement.
 
 ## TP3 • Débit et crédit atomiques
 
