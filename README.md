@@ -1,4 +1,4 @@
-# Services web avec Spring Boot — REST, GraphQL, gRPC et SOAP
+# Services web avec Spring Boot : REST, GraphQL, gRPC et SOAP
 
 Ce projet réunit les TP 2 à 5 dans une seule application Spring Boot. Le TP2 expose un catalogue d'articles avec Spring Data REST. Les TP3 à 5 partagent un service bancaire. Un virement effectué avec GraphQL apparaît dans l'historique gRPC et son effet sur le solde est visible via SOAP.
 
