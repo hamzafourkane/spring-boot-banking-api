@@ -37,7 +37,7 @@ Dans IntelliJ IDEA, ouvrir le fichier `pom.xml` comme projet Maven, lancer `gene
 
 H2 fonctionne en mémoire. À chaque démarrage, Amina (`C1`, `amina`) possède 1 000 MAD sur `RIB1` et Omar (`C2`, `omar`) possède 500 MAD sur `RIB2`. Les soldes initiaux ne créent aucun mouvement. Toute modification disparaît à l'arrêt.
 
-## TP2 — Catalogue avec Spring Data REST
+## Catalogue avec Spring Data REST
 
 Après le démarrage, ouvrir [Swagger UI](http://127.0.0.1:8080/docs-ui) ou utiliser les [requêtes HTTP](examples/catalogue.http) dans un client compatible. Le contrat OpenAPI est disponible en [JSON](http://127.0.0.1:8080/api-docs) et en [YAML](http://127.0.0.1:8080/api-docs.yaml).
 
