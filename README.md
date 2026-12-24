@@ -1,8 +1,10 @@
 # Services web avec Spring Boot : REST, GraphQL, gRPC et SOAP
 
-Ce projet réunit les TP 2 à 5 dans une seule application Spring Boot. Le TP2 expose un catalogue d'articles avec Spring Data REST. Les TP3 à 5 partagent un service bancaire. Un virement effectué avec GraphQL apparaît dans l'historique gRPC et son effet sur le solde est visible via SOAP.
+Cette application Spring Boot associe un catalogue d’articles à un service de gestion bancaire. Spring Data REST expose les articles et leurs catégories. GraphQL, gRPC et SOAP partagent les mêmes comptes et appliquent les mêmes règles de gestion.
 
-Le [compte rendu](RAPPORT.md) détaille les deux modèles et les scénarios de vérification.
+Un virement effectué via GraphQL apparaît dans l’historique consulté avec gRPC. Le client SOAP peut ensuite lire le solde actualisé du compte.
+
+La [documentation technique](RAPPORT.md) présente les modèles de données, les règles transactionnelles et les scénarios de vérification.
 
 ## Architecture
 
@@ -37,7 +39,7 @@ Dans IntelliJ IDEA, ouvrir le fichier `pom.xml` comme projet Maven, lancer `gene
 
 H2 fonctionne en mémoire. À chaque démarrage, Amina (`C1`, `amina`) possède 1 000 MAD sur `RIB1` et Omar (`C2`, `omar`) possède 500 MAD sur `RIB2`. Les soldes initiaux ne créent aucun mouvement. Toute modification disparaît à l'arrêt.
 
-## Catalogue avec Spring Data REST
+## Spring Data REST : gestion du catalogue
 
 Après le démarrage, ouvrir [Swagger UI](http://127.0.0.1:8080/docs-ui) ou utiliser les [requêtes HTTP](examples/catalogue.http) dans un client compatible. Le contrat OpenAPI est disponible en [JSON](http://127.0.0.1:8080/api-docs) et en [YAML](http://127.0.0.1:8080/api-docs.yaml).
 
@@ -49,7 +51,7 @@ Après le démarrage, ouvrir [Swagger UI](http://127.0.0.1:8080/docs-ui) ou util
 
 La console H2 est facultative. Pour l'activer localement, ajouter `--spring.profiles.active=console` à la commande de lancement du JAR. Ouvrir [la console](http://127.0.0.1:8080/h2) avec l'URL JDBC `jdbc:h2:mem:bank`, l'utilisateur `sa` et un mot de passe vide.
 
-## GraphQL : Clients et virements
+## GraphQL : gestion des clients et des virements
 
 GraphiQL utilise les fichiers locaux de React 18.3.1, GraphiQL 3.8.3 et du plugin Explorer 3.2.5. Après une mise à jour, redémarrer le serveur puis recharger avec Ctrl+F5. La requête Comptes est proposée à la première ouverture. Utiliser Ctrl+Entrée pour exécuter la requête active.
 
@@ -61,9 +63,9 @@ Ouvrir [GraphiQL](http://127.0.0.1:8080/graphiql) et coller [les opérations](ex
 4. Exécuter `Historique`. Les bornes facultatives au format AAAA-MM-JJ sont incluses.
 5. Lancer `SoldeInsuffisant` et vérifier le message dans `errors` puis les soldes inchangés.
 
-Le nom `addWirerTransfer` reprend celui du [schéma](src/main/resources/graphql/schema.graphqls) de l'exercice. Les calculs Java utilisent BigDecimal. Les montants acceptent deux décimales au maximum.
+La mutation `addWirerTransfer` exécute le débit et le crédit dans une même transaction. Le service utilise le type Java `BigDecimal` pour les calculs monétaires et accepte les montants comportant au maximum deux décimales.
 
-## gRPC : Consultation et versements en flux
+## gRPC : consultation des soldes et traitement des versements en flux
 
 Dans Postman, créer une requête gRPC vers `127.0.0.1:9090` sans TLS. Importer [bank.proto](src/main/proto/bank.proto) et sélectionner le service `bank.Banking`. Les montants gRPC sont en centimes.
 
@@ -76,7 +78,7 @@ Dans Postman, créer une requête gRPC vers `127.0.0.1:9090` sans TLS. Importer 
 
 Un lot accepte de 1 à 1 000 versements sur un même compte. Une erreur annule le lot entier. En mode bidirectionnel, chaque versement est validé indépendamment. Relancer History pour obtenir les cinq mouvements.
 
-## SOAP : Gestion des comptes avec JAX-WS
+## SOAP : gestion des comptes avec JAX-WS
 
 Dans SoapUI, créer un projet SOAP et importer [le WSDL](http://127.0.0.1:8080/soap/bank?wsdl). Tester `listAccounts` puis `getAccount` avec [cet exemple XML](examples/getAccount.xml). Après le parcours précédent, le compte RIB1 affiche 977,80 MAD.
 
@@ -86,10 +88,12 @@ Pour tester les autres opérations, appeler `createAccount` avec RIB4, C1 et 0, 
 
 [CatalogTest](src/test/java/ma/bank/CatalogTest.java) couvre les projections, la recherche, les associations, la suppression et la documentation du catalogue.
 
-` .\mvnw.cmd test ` démarre le serveur sur des ports temporaires. [BankTest](src/test/java/ma/bank/BankTest.java) sert aussi d'exemple de client Java pour les quatre modes gRPC. Le test de virement bloque d'abord le destinataire et vérifie que la tentative refusée ne laisse aucun débit.
+La commande `.\mvnw.cmd test` exécute les tests sur des ports temporaires. [BankTest](src/test/java/ma/bank/BankTest.java) sert aussi d'exemple de client Java pour les quatre modes gRPC. Le test de virement bloque d'abord le destinataire et vérifie que la tentative refusée ne laisse aucun débit.
 
 [SoapClientTest](src/test/java/ma/bank/SoapClientTest.java) vérifie le cycle de vie d’un compte avec le client JAX-WS généré.
 
 Maven génère le client SOAP avec `jaxws-maven-plugin` à partir du contrat local dans `src/main/resources/wsdl`. Le test du contrat exporte le WSDL courant dans `target/bank.wsdl`. Après modification de l'interface SOAP, comparer les deux contrats avant de remplacer le fichier local et de relancer la compilation.
 
-Application pédagogique locale sans authentification ni TLS. Le nom d'utilisateur identifie l'auteur déclaré du virement. Utiliser uniquement des données fictives.
+## Environnement local
+
+L’application fonctionne en local sans authentification ni TLS. Le nom d'utilisateur identifie l'auteur déclaré du virement. Utiliser uniquement des données fictives.
