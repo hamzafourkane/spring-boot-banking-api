@@ -22,8 +22,8 @@ Seuls les dépôts du catalogue sont exposés par Spring Data REST. Les trois in
 Avec Git et un JDK 17 ou 21, cloner le dépôt puis ouvrir le dossier du projet.
 
 ```shell
-git clone https://github.com/hamzafourkane/spring-boot-banking-graphql-grpc-soap.git
-cd spring-boot-banking-graphql-grpc-soap
+git clone https://github.com/hamzafourkane/spring-boot-rest-graphql-grpc-soap.git
+cd spring-boot-rest-graphql-grpc-soap
 ```
 
 Le wrapper Maven télécharge les dépendances au premier lancement. Sous Windows, exécuter les commandes suivantes dans PowerShell.
